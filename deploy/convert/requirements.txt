@@ -14,7 +14,7 @@ rknn-toolkit2==2.3.2
 # onnx: the wheel asks for `onnx>=1.16.1`, which resolves to 1.22 and then dies
 # inside `load_onnx` with `AttributeError: module 'onnx' has no attribute
 # 'mapping'` -- `onnx.mapping` was removed after 1.16. Measured, not guessed.
-onnx==1.16.1
+onnx==1.22.0
 
 # torch: imported at `import rknn.api` time even though nothing here converts a
 # torch model, so it cannot be left out. Taken from PyTorch's CPU index because
@@ -28,8 +28,8 @@ onnx==1.16.1
 # has no CUDA variant to be confused with, so the bare version is already the
 # CPU one.)
 --extra-index-url https://download.pytorch.org/whl/cpu
-torch==2.4.0+cpu ; platform_machine == "x86_64"
-torch==2.4.0 ; platform_machine == "aarch64"
+torch==2.12.1+cpu ; platform_machine == "x86_64"
+torch==2.12.1+cpu ; platform_machine == "aarch64"
 
 # setuptools: rknn-toolkit2 imports `pkg_resources`, which setuptools removed in
 # 81. Undeclared, so a fresh install resolves to the newest setuptools and then
